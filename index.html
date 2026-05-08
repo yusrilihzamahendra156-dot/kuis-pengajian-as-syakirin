@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUIS AS-SYAKIRIN</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to right,#102027,#203a43,#2c5364);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.container{
+    width:850px;
+    background:rgba(0,0,0,0.75);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+    text-align:center;
+    position:relative;
+}
+
+.logo{
+    width:180px;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+.sideLogo{
+    position:fixed;
+    width:120px;
+    opacity:0.15;
+    z-index:0;
+}
+
+.leftLogo{
+    left:10px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.rightLogo{
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+h1{
+    color:#00ffd5;
+    margin-top:10px;
+}
+
+#question{
+    font-size:28px;
+    margin:25px 0;
+    line-height:1.8;
+}
+
+button{
+    width:95%;
+    padding:15px;
+    margin:8px;
+    border:none;
+    border-radius:12px;
+    background:#00b894;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#00d8a7;
+    transform:scale(1.02);
+}
+
+#result{
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+#score{
+    margin-top:15px;
+    font-size:22px;
+}
+
+.footer{
+    margin-top:25px;
+    opacity:0.7;
+    font-size:16px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGO KIRI -->
+<img src="logo.png" class="sideLogo leftLogo">
+
+<!-- LOGO KANAN -->
+<img src="logo.png" class="sideLogo rightLogo">
+
+<div class="container">
+
+<img src="logo.png" class="logo">
+
+<h1>KUIS AS-SYAKIRIN tahap percobaan</h1>
+
+<div id="question"></div>
+
+<div id="answers"></div>
+
+<div id="result"></div>
+
+<div id="score">Skor: 0</div>
+
+<div class="footer">
+Masjid As-Syakirin
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"1. Apa lawan sifat Hams?",
+answers:["Jahr","Qalqalah","Lin","Tafasysyi"],
+correct:0
+},
+
+{
+question:"2. Huruf yang memiliki sifat Hams adalah?",
+answers:["ب","س","م","ق"],
+correct:1
+},
+
+{
+question:"3. Apa arti sifat Hams?",
+answers:[
+"Suara jelas",
+"Suara samar karena napas mengalir",
+"Suara memantul",
+"Suara panjang"
+],
+correct:1
+},
+
+{
+question:"4. Huruf yang memiliki sifat Jahr adalah?",
+answers:["ف","ش","ب","س"],
+correct:2
+},
+
+{
+question:"5. Apa lawan sifat Syiddah?",
+answers:["Rakhawah","Lin","Qalqalah","Isti'la"],
+correct:0
+},
+
+{
+question:"6. Huruf yang memiliki sifat Syiddah adalah?",
+answers:["ق","ف","ل","ر"],
+correct:0
+},
+
+{
+question:"7. Huruf yang memiliki sifat Tawassuth adalah?",
+answers:["ل","ق","ط","ب"],
+correct:0
+},
+
+{
+question:"8. Huruf qalqalah ada berapa?",
+answers:["4","5","6","7"],
+correct:1
+},
+
+{
+question:"9. Huruf yang memiliki sifat Qalqalah adalah?",
+answers:["ل","ر","ق","م"],
+correct:2
+},
+
+{
+question:"10. Apa arti sifat Qalqalah?",
+answers:[
+"Suara panjang",
+"Suara dengung",
+"Suara memantul",
+"Suara tipis"
+],
+correct:2
+},
+
+{
+question:"11. Apa lawan sifat Isti'la?",
+answers:["Istifal","Lin","Qalqalah","Infitah"],
+correct:0
+},
+
+{
+question:"12. Huruf yang memiliki sifat Isti'la adalah?",
+answers:["ص","ب","ن","ر"],
+correct:0
+},
+
+{
+question:"13. Huruf isti'la dibaca?",
+answers:["Tipis","Tebal","Pendek","Dengung"],
+correct:1
+},
+
+{
+question:"14. Apa lawan sifat Itbaq?",
+answers:["Infitah","Rakhawah","Jahr","Syiddah"],
+correct:0
+},
+
+{
+question:"15. Huruf yang memiliki sifat Itbaq adalah?",
+answers:["ض","ف","ل","ب"],
+correct:0
+},
+
+{
+question:"16. Huruf yang memiliki sifat Lin adalah?",
+answers:[
+"و dan ي sukun",
+"م dan ن",
+"ق dan ط",
+"ص dan ض"
+],
+correct:0
+},
+
+{
+question:"17. Huruf yang memiliki sifat Tafasysyi adalah?",
+answers:["ش","ص","ض","ط"],
+correct:0
+},
+
+{
+question:"18. Huruf yang memiliki sifat Istithalah adalah?",
+answers:["ض","ش","ص","ق"],
+correct:0
+},
+
+{
+question:"19. Apa arti sifat Isti'la?",
+answers:[
+"Terangkatnya lidah",
+"Turunnya lidah",
+"Memantul",
+"Menyebar"
+],
+correct:0
+},
+
+{
+question:"20. Huruf yang dibaca tebal karena sifat isti'la adalah?",
+answers:["س","ص","ك","ل"],
+correct:1
+}
+
+];
+
+let current = 0;
+let score = 0;
+
+const questionEl =
+document.getElementById("question");
+
+const answersEl =
+document.getElementById("answers");
+
+const resultEl =
+document.getElementById("result");
+
+const scoreEl =
+document.getElementById("score");
+
+function showQuestion(){
+
+    let q = questions[current];
+
+    questionEl.innerHTML = q.question;
+
+    answersEl.innerHTML = "";
+
+    q.answers.forEach((answer,index)=>{
+
+        let btn =
+            document.createElement("button");
+
+        btn.innerHTML = answer;
+
+        btn.onclick = ()=>{
+            checkAnswer(index);
+        };
+
+        answersEl.appendChild(btn);
+
+    });
+}
+
+function checkAnswer(index){
+
+    let q = questions[current];
+
+    if(index === q.correct){
+
+        resultEl.innerHTML = "✅ Benar!";
+        resultEl.style.color = "lime";
+
+        score++;
+
+    }else{
+
+        resultEl.innerHTML =
+            "❌ Salah! Jawaban benar: " +
+            q.answers[q.correct];
+
+        resultEl.style.color = "red";
+    }
+
+    scoreEl.innerHTML =
+        "Skor: " + score;
+
+    current++;
+
+    if(current < questions.length){
+
+        setTimeout(()=>{
+
+            resultEl.innerHTML = "";
+
+            showQuestion();
+
+        },1500);
+
+    }else{
+
+        setTimeout(()=>{
+
+            questionEl.innerHTML =
+                "🎉 Kuis Selesai terima kasih telah menjawab";
+
+            answersEl.innerHTML = "";
+
+            resultEl.innerHTML =
+                "Skor Akhir Kamu: " +
+                score + " / " +
+                questions.length;
+
+        },1500);
+
+    }
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
